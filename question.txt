@@ -1,0 +1,3 @@
+1) Hole in the dataset: there are many months missing, why? Can we create artificial data to fill the gaps?
+2) Negative Values: do they have an economic meaning (losses, costs) or can we assume they are some kind of error?
+3) Dunnage has only Negative Values, drop it?
