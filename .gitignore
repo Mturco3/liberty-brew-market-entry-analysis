@@ -1,0 +1,51 @@
+# Data files
+data/
+*.csv
+
+# Image outputs
+Images/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Utilities
+Project_Guidelines.pdf
+Speech.pdf
+extract_pdf.py
+Introducing Liberty Brew.pdf
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Virtual Environment
+.venv/
+
+
