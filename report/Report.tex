@@ -1,0 +1,370 @@
+\documentclass[12pt]{article}
+
+% -------------------------------------------------
+% PACKAGES
+% -------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage{titlesec}
+
+% -------------------------------------------------
+% HEADER & FOOTER
+% -------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Liberty Brew}
+\rhead{Group 9}
+\cfoot{\thepage}
+
+% -------------------------------------------------
+% TITLE FORMAT
+% -------------------------------------------------
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% -------------------------------------------------
+% DOCUMENT INFORMATION
+% -------------------------------------------------
+\title{
+    \vspace{1cm}
+    \textbf{\LARGE Liberty Brew Market Entry Report} \\
+    \vspace{0.2cm}
+    \large AS IS Assessment
+}
+
+\author{
+    \textbf{Group 9} \\
+    \vspace{0.2cm}
+    \textbf{Group Members:} \\
+    Michele Turco, Matilde Marucci, Mattia Cervelli, Amanda Ambrosone, \\
+    Eliya Allam, Chiara Valentini, Ludovica Congedo
+}
+
+\date{December 2025}
+
+
+% -------------------------------------------------
+% CONTENT
+% -------------------------------------------------
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{AS IS ASSESSMENT}
+
+The analysis conducted in this project is based on the official sales data released by 
+Montgomery County Alcohol Beverage Services (ABS). Since ABS operates as the sole 
+authorized distributor of alcohol in the county, its datasets provide a direct view into legally 
+recorded retail alcohol activity, making them a reliable foundation for understanding the 
+structure of the local market. However, like many public administrative datasets updated 
+periodically, the extract available for this project reflects the realities of internal reporting 
+cycles and the incremental nature of open-data publication.
+
+\subsection{Dataset Overview}
+
+The dataset itself is published on the Montgomery County Open Data Portal and cataloged on \url{https://catalog.data.gov/dataset/warehouse-and-retail-sales} as a monthly-appended series of item-level alcohol sales. It includes detailed information on products, categories, brands and transaction volumes, and is officially described as being updated on a monthly basis as new reporting periods are validated and added. 
+It provides a detailed and granular view of alcohol product activity in Montgomery County, including 296,872 observations and ten variables, capturing both descriptive attributes of each item and quantitative measures of its movement through ABS channels. Each record contains a year and month, allowing grouping at the monthly level; a supplier identifier, denoting the producer or distributor responsible for each SKU (Stock Keeping Unit); an item code, description and type, which together distinguish more than 34,000 unique products across eight item categories. The dataset also reports three operational metrics: retail sales, retail transfers, and warehouse sales, each expressed in volume terms and covering thousands of unique values. These fields collectively enable the reconstruction of product-level performance, category structure, and supplier presence across the county’s alcohol market. Missing data is minimal and limited to a small number of supplier or item-type entries, which does not materially affect the interpretability of the dataset. Overall, the breadth of attributes and the granularity of the sales measures make the dataset a robust source of information for understanding market composition and competitive dynamics.
+Despite this structure, the time coverage of the extract is not continuous. Records begin in June 2017 and continue through December of that year, while only January and February appear for 2018. Data for 2019 extends from January to November, and 2020 contains only four isolated months—January, March, July and September. This pattern illustrates that several months are not present in the version of the dataset used for this case.
+These omissions should not be interpreted as months without sales activity. Montgomery County’s Open Data Act specifies that datasets released on the portal are provided “as-is,” without warranties regarding completeness or accuracy at any given point in time, and are subject to the timing of internal validation and publication processes. The dataset’s own metadata reinforces this by indicating that records are appended over time, implying that the completeness of any particular extract depends on when it was downloaded rather than on the underlying continuity of sales. Although the discontinuous nature of the time series prevents a rigorous analysis of seasonality or multi-year trends, the dataset remains fully adequate for the objectives of this assessment. The available records are sufficient to describe the overall market structure, evaluate the relative weight of product categories, identify leading brands and competitors and characterize pricing dynamics. In this sense, despite its temporal gaps, the dataset provides a robust and informative basis for understanding how the Montgomery County alcohol market operates.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_1_distribution_numerical_features.png}
+    \caption{Distribution of Numerical Features}
+    \label{fig:distribution_numerical}
+\end{figure}
+
+
+It is important to note that the dataset reflects wholesale and retail-level transactions within ABS operations, but it does not contain consumer demographics, outlet-level details or promotional information. For this reason, the dataset enables a structural understanding of the market but does not allow for direct inferences about individual consumer behaviour.
+Also, an examination of the numerical variables shows that “retail sales” and “retail transfers” move almost identically, with a correlation coefficient of 0.96.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../Images/1_3_correlation_matrix_numerical.png}
+    \caption{Correlation Matrix of Numerical Features}
+    \label{fig:correlation_numerical}
+\end{figure}
+
+\subsection{Market Overview}
+
+Warehouse sales overwhelmingly dominate total alcohol volume in Montgomery County, reflecting the fundamentally wholesale-driven nature of the market. The majority of beer and other alcoholic beverages are supplied to restaurants, bars, retail stores, and other licensed establishments, and these transactions are captured in the warehouse sales figures. Retail sales, which represent direct-to-consumer purchases, account for only a small fraction of total volume. In the dataset, retail activity averages around five percent of overall sales, confirming that the consumer-facing segment of the market is considerably smaller than the commercial distribution channel.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_4_overall_market_size.png}
+    \caption{Monthly Sum of Retail and Warehouse Sales}
+    \label{fig:market_size}
+\end{figure}
+
+This strong imbalance is not merely a behavioral pattern of consumers choosing on-premise or retailer-mediated purchases; it is structurally determined by the regulatory framework governing alcoholic beverages in Montgomery County. Unlike most counties in Maryland, Montgomery County operates under a “control” model in which Alcohol Beverage Services serves as the exclusive wholesaler for all beer, wine, and spirits. Under this system, alcohol producers and distributors cannot sell directly to private retailers or restaurants; instead, they must supply their products through the county warehouse. Consequently, almost all alcohol entering the county passes through the warehouse system, naturally inflating wholesale volumes far beyond retail sales.
+Although retail volumes are small, they remain analytically meaningful because they provide insight into consumer-facing dynamics that cannot be observed through wholesale data alone. Retail transactions reveal patterns in individual purchasing behavior, including the types of products consumers prefer, the relative prominence of premium or craft offerings, and the pricing levels visible to end users. Retail shelves function as a window into consumer preferences, making retail data valuable for understanding the demand characteristics of the market even if they represent a small portion of total sales.
+Within the periods where reporting is continuous, overall market size appears relatively stable from month to month. The combined volumes of warehouse and retail sales do not fluctuate dramatically, suggesting a steady underlying demand across the available months. This stability reinforces the notion that Montgomery County’s alcohol market, particularly its wholesale segment, operates as a predictable and consistently supplied system, shaped primarily by regulatory structure and steady commercial consumption rather than by sudden shifts in consumer behavior.
+
+
+\subsection{Product Mix}
+
+The product mix of Montgomery County’s alcohol market has a well-defined and relatively stable structure, with Beer, Wine and Liquor collectively dominating both the assortment and the sales volumes. In terms of item variety, Wine represents by far the largest share of SKUs, followed by Liquor, then Beer and a much smaller number of Keg items. This pattern reflects the typical breadth of retail assortments, where wine labels and spirits brands proliferate, while beer portfolios are comparatively more standardized and concentrated around fewer SKUs.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_5_distribution_item_type.png}
+    \caption{Count of Item Types}
+    \label{fig:item_type_distribution}
+\end{figure}
+
+Across almost every month in the dataset, Beer accounts for the largest share of total product movement, particularly within the wholesale channel. This dominance is partly a reflection of consumer demand for beer as a high-turnover category, but it is also a direct consequence of Montgomery County's controlled distribution structure, in which nearly all alcohol destined for bars, restaurants and retailers must pass through the county warehouse. Beer, being the highest-volume category in this system, naturally generates the largest flows and anchors the logistics backbone of the market.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_6_market_size_by_item_type.png}
+    \caption{Overall Market Size by Item Type Over Time}
+    \label{fig:market_by_item}
+\end{figure}
+
+Wine and Liquor, while smaller in volume than Beer, exhibit consistent and robust performance over time. Their trajectories show steady demand, with Wine generally maintaining higher volumes than Liquor but both contributing meaningfully to the stability of the market. These patterns are consistent with mature consumption habits: wine is firmly embedded in both household and on-premise occasions, while liquor sustains a solid presence in bars, restaurants and specialized retail outlets. Together, they provide breadth to the product mix and help stabilize the market against short-term fluctuations.
+Minor categories such as Kegs appear only at the margin, with limited assortment and significantly smaller sales volumes. Other technical categories initially in the dataset—such as REF, Dunnage or supply-related items—often display negligible or even negative values, which typically reflect inventory reconciliations, returns or accounting adjustments rather than genuine commercial activity. Their tiny contribution confirms that the commercial engine of the county’s alcohol market is driven almost entirely by Beer, Wine and Liquor.
+The relationship between Beer and the other alcohol categories confirms that Beer operates according to dynamics that are fundamentally different from those of Wine, Liquor and Kegs. Beer’s correlation with Liquor is modest, and its relationship with Wine is even weaker, while the correlation with Kegs is essentially zero. These weak associations indicate that Beer does not move in tandem with the other categories over time. Instead, its sales patterns are governed by distinct drivers—particularly high-volume wholesale distribution, replenishment cycles and on-premise consumption—rather than by the retail and occasion-based demand that shapes Wine and Liquor.
+By contrast, Wine and Liquor display a very strong positive correlation. Their volumes rise and fall together across the observed periods, suggesting that they share similar consumption contexts, respond to the same seasonality patterns and are influenced by stable household and social-drinking behaviors. This tightly linked movement shows that Wine and Liquor operate as mature, demand-driven categories with predictable trajectories that differ from Beer’s operationally intensive, logistics-based profile.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_7_correlation_matrix_item_types.png}
+    \caption{Correlation Matrix Between Item Type Sales}
+    \label{fig:correlation_items}
+\end{figure}
+
+Given these structural differences, Beer stands apart as the only category whose behavior is relevant for understanding market competition and price positioning from the perspective of a beer manufacturer entering Montgomery County. Wine and Liquor do not compete with Beer in terms of volume logic, brand architecture, consumption motivations or pricing structures. Their synchronized patterns show that they form a separate consumer ecosystem that does not directly interact with Beer’s competitive landscape. For this reason, the subsequent analyses—competition, pricing and strategic recommendations—will focus exclusively on Beer, as the other categories do not influence the strategic decisions relevant to Liberty Brew’s market entry.
+
+
+\subsection{Seasonality}
+
+The seasonal trend of alcohol sales in Montgomery County becomes visible whenever continuous monthly data is available. In 2017, records begin in June, immediately at a relatively high level. Sales peak between June and July and then decline steadily through the autumn months. Although the missing data from January to May prevents an assessment of winter or spring behavior, the available portion of the year already hints at a classic warm-season demand pattern, with higher volumes in summer and a gradual decline toward winter.
+The year 2018 offers only two months of data—January and February—both showing some of the lowest sales levels observed across the entire dataset. This is consistent with typical winter-season troughs, but because the rest of the year is missing, no reliable conclusions can be drawn about the timing of peaks or the evolution of demand throughout 2018.
+The most complete view of seasonality comes from 2019. Sales begin at a winter minimum in January, rise progressively in February and March, and surge sharply during April and May. A distinct peak emerges in late spring and early summer, with May and June representing the year’s strongest months. After a slight dip in July, sales regained strength in August and again in October, before softening toward year-end without returning to early-winter lows. This uninterrupted sequence clearly establishes the presence of strong seasonal effects, characterized by rising demand through spring, pronounced summer peaks, and sustained strength into early autumn.
+A similar pattern is evident in 2020, where data is available from January through September. Sales increase steeply across the first half of the year, reaching a clear maximum in July. After this peak, volumes decline noticeably through the late-summer and early-autumn months. Although the final quarter of 2020 is missing, the available months suggest significantly higher absolute sales levels compared to previous years, potentially reflecting structural changes in consumption habits or exceptional external circumstances affecting purchasing behavior.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/1_8_seasonality_total_sales.png}
+    \caption{Seasonal Sales Trend by Month}
+    \label{fig:seasonality}
+\end{figure}
+
+Taken together, these trends consistently confirm that alcohol demand in Montgomery County is strongly seasonal. When the data is complete enough to observe full cycles—as in 2019 and partially in 2020—sales grow steadily from late winter into spring, peak in late spring or mid-summer, and decline thereafter. While the incomplete records for 2017, 2018, and late 2020 call for some caution, their visible portions nevertheless reinforce a recurring seasonal pattern concentrated in the warmer months. The strength of summer sales, combined with rising pre-summer demand, underscores the strategic importance of timing product introductions, marketing activities and distribution ramp-ups ahead of the late-spring and early-summer peak period.
+
+\subsection{Demographic Overview}
+
+Montgomery County stands out as one of the most affluent and socio-economically strong counties in the United States. The median household income, at roughly \$125,000, and the per-capita income of about \$64,500, place the county significantly above both the Maryland and national averages. Income distribution is heavily skewed toward higher-earning brackets: nearly one-third of households earn above \$200,000, and another 30\% fall within the \$100,000–\$200,000 range. Only 18\% earn under \$50,000. This structure indicates a population characterized by strong purchasing power, with ample disposable income available for non-essential goods such as premium alcoholic beverages. The poverty rate is low—around 7\%—further underscoring the county’s overall economic strength.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/Screenshot 2025-11-22 185221.png}
+    \caption{Montgomery County Income Distribution}
+    \label{fig:income_distribution}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/Screenshot 2025-11-22 185304.png}
+    \caption{Montgomery County Age Distribution}
+    \label{fig:age_distribution}
+\end{figure}
+
+The demographic profile is equally distinctive. With a median age of 40.6, the county leans toward a mature working-age population rather than a youth-dominated demographic. The largest age groups fall between 30 and 59, representing residents in peak earning years and thus likely to have stable, discretionary consumption habits. The population under 18 is relatively small in comparison, and seniors make up a modest share, pointing to a balanced demographic structure without extreme age skew.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/Screenshot 2025-11-22 185022.png}
+    \caption{Montgomery County Racial Composition}
+    \label{fig:racial_composition}
+\end{figure}
+
+Montgomery County is also one of the most diverse counties on the East Coast. The population is approximately 39\% White, 19\% Black, 15\% Asian, and 21\% Hispanic, with no single ethnic group holding an absolute majority. This diversity has practical implications for beverage preferences and product positioning: multicultural markets often display a wider range of taste profiles and openness to trying new or premium products. A diverse population also supports greater segmentation opportunities, as consumption behaviors vary across demographic groups.
+
+\section{Competition}
+
+
+\subsection{Competitive Landscape}
+
+The undisputed market leader for beer is Crown Imports, clearly outperforming all competitors with total sales surpassing 1.7 million USD (in local warehouse/retail equivalents). Crown Imports distributes several strong-performing premium brands (notably Modelo and Corona), which have enjoyed steady growth in the U.S. since 2017 due to increased consumer demand for imported and “authentic” Mexican lagers. Their dominance reflects both brand popularity and distribution strength across on-premise and off-premise channels.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/2_1_top_7_beer_suppliers.png}
+    \caption{Top 7 Beer Suppliers by Retail and Warehouse Sales}
+    \label{fig:top_suppliers}
+\end{figure}
+
+Following closely, Miller Brewing Company and Anheuser-Busch Inc. are nearly tied at around 1.5 million USD in total sales each. These two represent the core of domestic large-scale brewing,  with flagship brands like Miller Lite, Coors, Budweiser, and Bud Light, which maintain a stable but mature share of the U.S. beer market. Their slightly lower performance compared to Crown Imports in Montgomery County may be due to consumer preference shifts toward imported and craft options in suburban and urban Maryland demographics.
+After these top three, there’s a sharp drop-off in total sales, Heineken USA records roughly 880k USD, still showing a solid presence thanks to its premium global branding and steady demand for brands like Heineken and Amstel Light. Beyond that, smaller players such as Boston Beer Corporation (Sam Adams), Diageo North America (Guinness, Smithwick’s), and Flying Dog Brewery (a local Maryland-based craft brewery) make up the remainder. These companies are interesting because they cater to niche and local markets, reflecting the diversification of consumer tastes toward craft and specialty beers. While their total volumes are much smaller, these brands often maintain strong local loyalty and higher price points, especially in affluent suburban areas like Montgomery County. The presence of Flying Dog, in particular, highlights regional pride and proximity advantages, as it’s headquartered in nearby Frederick, MD — giving it distribution efficiency and strong brand resonance in the state.
+A deeper, data-backed analysis of these niche players reveals two divergent and strategically important paths to success:
+\begin{itemize}
+
+    \item \textbf{Winning Through Diversification (Boston Beer Corporation):} 
+    While the document notes ``Sam Adams,'' our item-level data shows that Boston Beer's success in Montgomery County is overwhelmingly driven by its Truly Hard Seltzer line, which accounts for two of its top three selling products. This is a critical finding: it demonstrates that this key competitor is winning not by competing directly in the traditional beer space, but by capturing the high-growth seltzer trend, signaling the modern consumer's openness to product diversification.
+
+    \item \textbf{Winning Through Specialization (Flying Dog Brewery):} 
+    This local loyalty is achieved through a focused product strategy. Their top-selling SKUs are assertively branded IPAs (e.g., ``The Truth,'' ``Raging Bitch''). This demonstrates a successful model based on dominating a specific, high-value craft sub-category (hop-forward ales) through a memorable brand identity.
+
+    \item \textbf{Winning Through Heritage \& Trend (Sierra Nevada):} 
+    Though not in the top seven by total volume, our data identifies Sierra Nevada as another key craft player. Their strategy blends the strength of their iconic Sierra Nevada Pale Ale with trend-driven innovations such as their Hazy Little Thing IPA.
+
+\end{itemize}
+
+
+\subsection{Item-level analysis}
+The item-level analysis reinforces the trends already observed at the supplier level: Crown Imports’ dominance in Montgomery County’s beer market is clearly reflected in the products driving sales. Nearly all of the top-selling items belong to Crown Imports’ portfolio — notably Corona Extra in various packaging formats and Modelo Especial. These SKUs account for a substantial portion of the overall beer sales, confirming the brand’s wide consumer appeal and strong performance across both retail and warehouse channels.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/2_2_top_10_beer_items.png}
+    \caption{Top 10 Beer Items by Retail and Warehouse Sales}
+    \label{fig:top_items}
+\end{figure}
+
+Corona Extra clearly emerges as the leading beer brand in the county, with Corona Extra Loose NR (12 oz) and Corona Extra 2/12 NR (12 oz) together generating combined sales in excess of half a million dollars over the period considered. This performance underlines the strength of Crown Imports’ distribution strategy across both on-premise and off-premise channels, with loose bottles geared toward bars and restaurants and multipack formats serving the retail and take-home segment. The dominance of these SKUs illustrates the strong local demand for imported, highly recognizable lagers positioned at the premium end of the market, in line with broader U.S. consumption trends observed since 2017.
+This performance highlights a critical dual-channel market structure that must be addressed:
+\begin{itemize}
+
+    \item \textbf{The On-Premise \& Trial Market:} 
+    The prevalence of ``Loose NR'' (Non-Returnable) SKUs, which correspond to single bottles, confirms a massive market for trial-driven purchases in bars, restaurants, and single-serve retail coolers.
+
+    \item \textbf{The Off-Premise \& Volume Market:} 
+    Formats like Corona's ``2/12 NR'' (a 24-pack) and Miller Lite's ``30PK CAN'' dominate take-home retail sales, demonstrating the importance of large multipack formats in household consumption.
+
+\end{itemize}
+
+This data provides an unambiguous directive: a successful launch strategy must include both single-serve formats to win on-premise trial and multipack formats to capture off-premise volume.
+Just below Corona, Heineken USA maintains a solid foothold with SKUs such as Heineken Loose NR (12 oz) and Heineken 2/12 NR (12 oz). Their presence in the top ranks confirms the enduring appeal of Heineken as a global premium brand and its ability to compete effectively in the same imported segment as Corona. Nonetheless, total sales for Heineken formats remain noticeably lower than those of Corona, reinforcing the gap between the category leader and its closest imported challenger.
+Domestic producers appear further down the ranking. Miller Lite 30-pack cans (12 oz) is the highest-positioned domestic SKU, illustrating Miller Brewing Company’s continued relevance in large-volume, value-oriented formats. Its performance shows that mainstream light lagers still represent a significant share of the market, especially in bulk packs, even though they trail imported competitors in overall sales value in this dataset.
+Finally, Modelo Especial 24 Loose NR (12 oz) appears toward the bottom of the top-seven list, adding a second strong brand from Crown Imports’ portfolio to the ranking. Its presence confirms that Modelo is gaining traction in Montgomery County in line with its national growth trajectory, yet it still underperforms Corona locally. This gap likely reflects differences in brand maturity, consumer awareness and placement across channels, and suggests that, within the same supplier portfolio, Corona currently retains the leading role while Modelo continues to consolidate its position as a rising premium imported alternative.
+
+\subsection{Beer Market Evolution: Cumulative Sales by Supplier}
+
+The chart, showing cumulative sales over time, highlights the persistence of market structure within Montgomery County’s beer segment. From 2017 through 2020, the relative positions of suppliers remain virtually unchanged. Crown Imports leads consistently and by a wide margin, followed by Miller Brewing and Anheuser-Busch, while smaller competitors such as Heineken, Boston Beer, Diageo, and Flying Dog maintain stable but much lower volumes.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/2_3_cumulative_sales_top_suppliers.png}
+    \caption{Cumulative Beer Sales Over Time (Top 7 Suppliers)}
+    \label{fig:cumulative_sales}
+\end{figure}
+
+Despite overall market growth, visible in the upward trend of cumulative sales, the hierarchy among suppliers barely shifts. This indicates a mature and relatively inelastic market, where consumer preferences, distribution contracts, and brand loyalty reinforce existing positions rather than allowing for major share redistribution. Crown Imports’ curve rises more sharply, especially in 2019, but its dominance was already well established; what the data really shows is consolidation of leadership, not a competitive upset.
+The second graph, focused on year-by-year sales, reinforces this interpretation. Annual variations exist — likely linked to seasonality, product availability, or macroeconomic factors — yet no significant reordering occurs. All producers follow similar patterns, rising and falling in parallel, which suggests common external drivers (such as demand seasonality or county-level procurement policies) rather than internal strategic shifts.
+
+Even local and niche brewers, such as Flying Dog Brewery or Boston Beer Corporation, retain their relative positions year after year. Their volumes fluctuate slightly but never approach the scale of national suppliers. This points to a market where growth is incremental, not disruptive, the leading players expand on top of an established foundation, while smaller competitors maintain steady but contained niches.
+
+\subsection{Market Share over time}
+The market share evolution confirms that the competitive hierarchy within Montgomery County’s beer market has remained largely static over time. Between 2017 and 2020, nearly all suppliers hold their relative positions with only two visible shifts: a gradual decline for Miller Brewing Company and a modest increase for Boston Beer Corporation.
+Miller Brewing Company loses roughly five percentage points of market share over the period, sliding from about 27\% in 2017 to around 22\% in 2020. This slow but steady erosion mirrors broader national trends, where large domestic brewers have faced declining demand amid growing consumer preference for imported and craft beers.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../Images/2_5_market_share_top_suppliers.png}
+    \caption{Market Share Over Time (Top 7 Suppliers)}
+    \label{fig:market_share}
+\end{figure}
+
+Conversely, Boston Beer Corporation, the producer of Samuel Adams and a representative of the craft beer segment, shows a noticeable upward movement. Its share, though still modest in absolute terms, roughly doubles between 2018 and 2020, suggesting that the brand benefits from a gradual shift toward local and differentiated products.
+Beyond these two cases, market positions are remarkably stable. Crown Imports continues to lead the market, slightly reinforcing its dominance around 2019, while Anheuser-Busch Inc., Heineken USA, Diageo North America, and Flying Dog Brewery remain nearly unchanged. The persistence of these patterns reinforces the view of a mature, low-mobility market, where established distribution channels, entrenched consumer habits, and the county’s controlled system prevent significant competitive reshuffling.
+
+\subsection{Strategic Synthesis: The Clear Market Gap for Liberty Brew}
+
+The complete competitive analysis reveals a mature, low-mobility market that is nonetheless defined by clear and exploitable trends. While the hierarchy of suppliers is stable, the underlying product landscape reveals a significant and undeserved strategic opportunity.
+
+\begin{itemize}
+    \item \textbf{The Primary Target:} The market is led by Premium Import Lagers (Corona, Modelo, Heineken), indicating a large, high-volume consumer base in Montgomery County willing to pay premium prices for a high-quality, crisp, and refreshing beer.
+    
+    \item \textbf{The Craft Niche:} The craft segment shows clear strategic differentiation—diversification into seltzers (Boston Beer) and specialization in IPAs (Flying Dog). None of the major craft brewers directly compete with premium import lagers.
+    
+    \item \textbf{The Actionable Opportunity:} The gap between these trends creates a strong market opening. Consumers want premium lagers, while craft innovators focus elsewhere. This leaves an underserved opportunity for a premium, American-made craft lager or ale that:
+    \begin{itemize}
+        \item competes with imports on quality and freshness, and
+        \item competes with craft brewers on originality and local appeal.
+    \end{itemize}
+    This represents the ideal positioning for Liberty Brew.
+\end{itemize}
+
+
+\section{ACTION PLAN}
+
+\subsection{Value Proposition}
+
+Liberty Brew enters Montgomery County with a value proposition rooted in the data collected through the AS IS and competition assessments. The market shows a clear polarization between very low cost products and a premium tier driven almost entirely by imported lagers such as Corona, Modelo and Heineken. These brands dominate because consumers in this affluent county consistently demonstrate a willingness to pay for products that signal quality, authenticity and reliability. At the same time, craft competitors like Flying Dog and Boston Beer succeed only when they differentiate heavily, either by specializing in high hop IPAs or diversifying into hard seltzers. No competitor currently occupies the strategic territory of a premium American made craft lager that can offer the refreshing profile people seek in imports while also delivering local authenticity and functional innovation. Liberty Brew therefore positions itself as the premium American craft alternative to imported lagers, combining high quality brewing with practical enhancements that elevate the drinking experience. This value proposition resonates strongly with Montgomery County’s demographic profile, which is characterized by high incomes, purchasing power and a mature and diverse population that values both product identity and user experience.
+
+\subsection{Product Strategy}
+
+Liberty Brew is conceived as a premium American craft lager and pilsner that blends the refreshing character of imported lagers with the authenticity of American craft brewing, positioning itself as the premium American made craft alternative to imported lagers. This strategy directly reflects Montgomery County’s market structure, where beer dominates total sales and premium imported lagers, especially Corona and Modelo, consistently lead both on premise and off premise channels. These patterns reveal two equally important consumption behaviors: trial through bars and restaurants, and volume purchasing through grocery and liquor stores. To capture both behaviors, Liberty Brew launches with a dual format approach supported by specific packaging innovations.
+
+\begin{itemize}
+    \item \textbf{Twelve Pack Cans (Off Premise Volume Format):} Designed to capture take home purchases and compete directly in the highest volume segment. It aligns with the structure of top selling retail SKUs in the county.
+    \item \textbf{Twelve ounce Single Glass Bottle (Non Returnable):} Tailored for bars, restaurants and retail coolers where trial and visibility matter. It mirrors the extremely successful Loose NR formats of market leaders such as Corona Extra.
+\end{itemize}
+
+The Liberty Cooler Sleeve, sold for two dollars alongside the bottle, keeps the beer cold for longer, introduces rotating monthly designs that stimulate collectability and reinforces the brand during on premise occasions where visual identity drives trial. This innovation is particularly powerful when aligned with the county’s clear warm season sales peak, which intensifies from late spring to mid summer, creating a perfect demand window for experiential features that elevate outdoor and social consumption.
+
+Complementing this, the Recycle and Reward sustainability system allows customers to return empty Liberty Brew cans at dedicated recycling stations located in partner stores. Each return prints a receipt indicating the number of cans recycled and the discount earned, enabling the consumer to receive between five and ten percent off their next purchase. The system creates shared value by reducing Liberty Brew’s aluminum costs, increasing store foot traffic and fostering environmentally conscious brand loyalty.
+
+Together, the dual format launch, experiential innovations and sustainability driven rewards create a product strategy that reflects the realities of a controlled and premium skewed market while remaining feasible for a young brewery with limited initial production capacity. The focus on a core lager supported by selective seasonal variants, such as a Sunrise Citra Lager released in limited batches during high demand months, ensures operational practicality while offering the stylistic freshness consumers expect from a modern craft brand.
+
+These packaging decisions support Liberty Brew’s broader market entry logic. The bottle format strengthens trials in the channel where Corona Extra Loose NR dominates, while the twelve pack cans give Liberty Brew a scalable presence in the retail driven volume market. The experiential Cooler Sleeve enhances brand differentiation during the county’s strong warm season peak, while the recycling incentive positions Liberty Brew as sustainably minded and consumer focused. Together, these choices keep production manageable for a young brewery while delivering the breadth required to compete in Montgomery County’s premium leaning beer ecosystem.
+
+\subsection{Price Strategy}
+
+Liberty Brew’s financial model is grounded in a clear understanding of its Cost of Goods Sold, ensuring that every element of production is optimized for profitability from the outset.
+
+For the flagship twelve pack can format, the company deliberately avoided expensive Snap and Seal technologies and instead selected a standard aluminum can with a premium looking gold lid. This choice preserves the brand’s upscale aesthetic while maintaining cost efficiency. The beer itself costs only zero point sixty dollars per twelve pack, cans add one point seventy seven dollars, cartons zero point forty five dollars and labor zero point twenty dollars, leading to a total manufacturing cost of three point zero two dollars.
+
+The on premise product, a case of twenty four loose glass bottles, has higher costs due to the inherently more expensive glass packaging and heavier shipping requirements. This format’s liquid cost doubles to one point twenty dollars, bottles and labeling total six dollars, carton materials add zero point seventy five dollars and labor contributes zero point forty dollars, bringing the total cost to eight point thirty five dollars.
+
+Liberty Sleeves are reclassified as marketing expenses rather than manufacturing costs, allowing the economics of each unit sold to remain clean and margin preserving. For its format, the company selected premium three millimeter neoprene after comparing its economics and marketing impact with the more expensive aluminum option. Neoprene offers the ideal balance of durability, comfort and flexibility while maintaining a very low acquisition cost of approximately zero point sixty five dollars per unit. This dramatically improves campaign ROI and avoids the margin erosion that would occur with aluminum sleeves, which cost more than four times as much. Instead of distributing sleeves for free, Liberty Brew positions them as an affordable and high value accessory sold directly to consumers for two dollars each, creating a small but meaningful incremental revenue stream while preserving their perceived value. Because sleeves are sold separately and not included with every beer package, their cost is treated as a Marketing Expense rather than part of COGS, ensuring that core product margins remain strong and uncompromised.
+
+Because Montgomery County operates as a Control Jurisdiction through Alcohol Beverage Services, Liberty Brew must navigate a multi layered markup chain in which revenue decreases at each regulatory step. By reverse engineering from the twenty two point ninety nine dollar consumer shelf price, the pre tax price becomes twenty one point zero nine dollars. Retailers require a thirty percent margin, reducing this to a wholesale price of fourteen point seventy six dollars. Alcohol Beverage Services then applies its typical twenty five percent markup, lowering the landed warehouse cost to eleven point zero seven dollars. After subtracting freight from Ohio and federal and state excise taxes, approximately zero point fifty seven dollars per twelve pack, Liberty Brew ultimately captures a Free on Board revenue of ten point fifty dollars. This figure is crucial. Although consumers pay nearly twenty three dollars per twelve pack, more than half of that price is absorbed by taxes, the retailer and the county’s markup structure.
+
+For the bottle format, restaurants typically pay thirty two dollars per case, and after applying the same markup chain, Liberty Brew receives a Free on Board revenue of twenty one dollars. These revenue structures highlight how tightly controlled the pricing environment is and why disciplined cost management is essential for profitability.
+
+Despite these regulatory constraints, Liberty Brew achieves strong gross margins due to rigorous cost control and intelligent packaging decisions. For the twelve pack can format, a revenue of ten point fifty dollars against a Cost of Goods Sold of three point zero two dollars generates a gross profit of seven point forty eight dollars per unit, equivalent to a seventy one percent margin, which is well above industry norms for new entrants. The twenty four bottle case earns a sixty percent margin, producing twelve point sixty five dollars of profit per case, which comfortably supports promotional programs such as distributing neoprene sleeves.
+
+With fixed operating expenses, sales staff, insurance, warehousing and marketing totaling about thirteen thousand five hundred dollars per month, the break even point is roughly one thousand eight hundred and five cases monthly. Given the county’s pronounced summer consumption boom and Liberty Brew’s competitive yet accessible premium positioning, this target is realistically achievable.
+
+Altogether, the financial model demonstrates that Liberty Brew’s entry into Montgomery County is not only viable but strategically robust, balancing consumer affordability with high internal profitability through careful cost discipline and a deep understanding of the county’s regulatory pricing structure.
+
+\subsection{Place Distribution Strategy}
+
+The distribution strategy must account for the unique structure of Montgomery County, where Alcohol Beverage Services acts as the exclusive wholesaler, resulting in warehouse sales representing roughly ninety five percent of all recorded alcohol transactions. Because nearly all products destined for bars, restaurants and retailers must pass through the Alcohol Beverage Services system, Liberty Brew must focus first on building credibility in the on premise channel before expanding into higher volume retail environments.
+
+The launch begins with a curated group of craft oriented bars, gastropubs and independent restaurants located in the county’s more affluent areas. These establishments serve as ideal trial points because they allow consumers to experience the brand in controlled and high visibility settings, and because the neoprene Cooler Sleeve, sold separately at two dollars, enhances the premium experience around each bottle ordered.
+
+Once brand awareness has been established, the strategy shifts into retail expansion across premium grocery stores, independent liquor stores and specialty beer and wine shops. These outlets are the engines of take home volume and present the strongest fit with the twelve pack can format and its premium gold top presentation, which balances quality perception and cost efficiency.
+
+To reinforce presence and create additional value for partners, Liberty Brew implements branded Recycling Stations within participating stores, transforming sustainability into a physical marketing asset that increases visibility, foot traffic and retailer loyalty.
+
+\subsection{Promotion Strategy}
+
+The promotional strategy is fully aligned with the seasonal patterns documented in the data, which consistently show that beer sales increase from early spring, peak between May and July and remain strong through early autumn.
+
+Promotion begins in April with an awareness phase titled A New Taste of American Craft is Coming. This early activity includes Maryland targeted digital campaigns, a public launch on National Beer Day and collaborations with local influencers who highlight Liberty Brew’s premium design and the neoprene Cooler Sleeve, presented as a high value accessory sold separately for two dollars. By positioning the sleeve as a lifestyle add on rather than an included feature, the campaign reinforces the brand’s identity while keeping core product margins intact.
+
+As demand naturally rises in May, the strategy shifts to trial oriented activations that bring consumers into direct contact with the beer. Tap takeovers, guided tastings in pubs and liquor stores and loyalty tie ins through grocery reward programs create multiple touchpoints for discovery. These experiences also support the dual format launch, allowing both the twelve ounce bottle and the twelve pack can to gain visibility as complementary consumption options. Product differentiation is reinforced through consistent messaging around Liberty Brew’s American craft positioning, premium aesthetic and optional Cooler Sleeve that elevates the on premise ritual.
+
+The final promotional phase coincides with the summer peak, positioning Liberty Brew as the definitive seasonal beer. Sponsorship of the Gaithersburg Summer Stage serves as the centerpiece of this period, aligning the brand with a high income and experience oriented audience. A branded Beer Garden delivers a hands on showcase of the neoprene sleeves, encouraging purchase driven engagement through a limited collector program tied to multi pack sales.
+
+Additional initiatives such as seasonal picnic kits or outdoor themed giveaways further strengthen the connection between Liberty Brew and summer leisure activities. Altogether, these initiatives transform the brand’s entry into a seasonally amplified launch that mirrors consumer behavior, addresses competitive gaps and fits the structural realities of Montgomery County’s controlled alcohol market.
+
+
+\newpage
+\section{References}
+
+\begin{itemize}
+    \item Montgomery County Open Data Portal – Warehouse and Retail Sales Dataset: \url{https://catalog.data.gov/dataset/warehouse-and-retail-sales}
+    \item Census Reporter: Montgomery County Demographic Profile – \url{https://censusreporter.org/profiles/05000US24031-montgomery-county-md}
+\end{itemize}
+
+\end{document}
+
