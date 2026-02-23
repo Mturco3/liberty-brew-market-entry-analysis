@@ -2,9 +2,6 @@
 data/
 *.csv
 
-# Image outputs
-Images/
-
 # Python
 __pycache__/
 *.py[cod]
